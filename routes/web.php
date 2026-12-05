@@ -1,9 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\PerpusUjiErrorController;
 use App\Http\Controllers\LaboratoriumController;
 use App\Http\Controllers\PerpusAuthController;
+use App\Http\Controllers\KeamananController;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -140,7 +142,16 @@ Route::prefix('perpus/uji-error')->group(function () {
     Route::get('/pinjam/{id}', [PerpusUjiErrorController::class, 'cekPinjam']);
 });
 
+Route::prefix('uji-nilai')->group(function () {
+    Route::get('/', [NilaiAkademikController::class, 'index']);
+    Route::get('/hitung/{nim}', [NilaiAkademikController::class, 'hitungIp']);
+});
 // Fallback Route (404 Kustom) - diletakkan di paling bawah
+Route::prefix('lab-keamanan')->group(function () {
+    Route::get('/', [KeamananController::class, 'index']);
+    Route::post('/komentar', [KeamananController::class, 'simpanKomentar']);
+});
+
 Route::fallback(function () {
     return "<h2 style='color:red; text-align:center; margin-top: 50px;'>
         Maaf, halaman yang Anda cari tidak ditemukan (404). <br>
