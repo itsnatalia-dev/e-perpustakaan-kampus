@@ -6,6 +6,7 @@ use App\Http\Controllers\PerpusUjiErrorController;
 use App\Http\Controllers\LaboratoriumController;
 use App\Http\Controllers\PerpusAuthController;
 use App\Http\Controllers\KeamananController;
+use App\Http\Controllers\LaporanController;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -152,6 +153,12 @@ Route::prefix('lab-keamanan')->group(function () {
     Route::post('/komentar', [KeamananController::class, 'simpanKomentar']);
 });
 
+// Rute Modul Laporan (Pertemuan 17)
+Route::prefix('laporan')->group(function () {
+    Route::get('/', [LaporanController::class, 'index']);
+    Route::get('/pdf', [LaporanController::class, 'exportPdf']);
+    Route::get('/excel', [LaporanController::class, 'exportExcel']);
+});
 Route::fallback(function () {
     return "<h2 style='color:red; text-align:center; margin-top: 50px;'>
         Maaf, halaman yang Anda cari tidak ditemukan (404). <br>
